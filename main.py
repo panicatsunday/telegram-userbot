@@ -238,5 +238,18 @@ async def main():
 
     await client.run_until_disconnected()
 
+# ==== HTTP SERVER UNTUK KOYEB ====
+import threading
+from http.server import SimpleHTTPRequestHandler
+from socketserver import TCPServer
+
+def start_http_server():
+    PORT = 8000
+    with TCPServer(("", PORT), SimpleHTTPRequestHandler) as httpd:
+        httpd.serve_forever()
+
+threading.Thread(target=start_http_server, daemon=True).start()
+# ==================================
+
 with client:
     client.loop.run_until_complete(main())
